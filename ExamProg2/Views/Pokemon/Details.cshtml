@@ -1,0 +1,65 @@
+﻿@model PokedexWeb.Models.Pokemon
+
+@{
+    ViewBag.Title = "Detalles del Pokémon";
+}
+
+<style>
+    .pokemon-card {
+        max-width: 500px;
+        margin: 30px auto;
+        padding: 25px;
+        background-color: white;
+        border-radius: 15px;
+        text-align: center;
+        border: 2px solid red;
+    }
+
+        .pokemon-card h1 {
+            color: red;
+        }
+
+        .pokemon-card img {
+            width: 200px;
+        }
+
+    .informacion {
+        text-align: left;
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+    }
+</style>
+
+<div class="pokemon-card">
+
+    <h1>@Model.Nombre.ToUpper()</h1>
+
+    <img src="@Model.Imagen" alt="@Model.Nombre" />
+
+    <div class="informacion">
+
+        <p><strong>Número:</strong> @Model.Id</p>
+
+        <p><strong>Tipo:</strong> @Model.Tipo</p>
+
+        <p><strong>Altura:</strong> @Model.Altura m</p>
+
+        <p><strong>Peso:</strong> @Model.Peso kg</p>
+
+        <p><strong>Experiencia:</strong> @Model.Experiencia</p>
+
+        <p><strong>Habilidades:</strong> @Model.Habilidades</p>
+
+    </div>
+
+    <br />
+
+    @Html.ActionLink(
+            "Volver a la lista",
+            "Index",
+            "Pokemon",
+            null,
+            new { @class = "btn btn-danger" })
+
+</div>

@@ -1,0 +1,119 @@
+﻿@model IEnumerable<PokedexWeb.Models.PokemonItem>
+
+@{
+    ViewBag.Title = "Pokédex";
+    int numero = 1;
+}
+
+<style>
+    h1 {
+        color: red;
+        text-align: center;
+    }
+
+    .buscador {
+        text-align: center;
+        margin: 25px;
+    }
+
+    .tabla-pokemon {
+        text-align: center;
+    }
+
+        .tabla-pokemon th {
+            text-align: center;
+            background-color: red;
+            color: white;
+        }
+
+        .tabla-pokemon td {
+            vertical-align: middle !important;
+        }
+</style>
+
+<h1>Pokédex</h1>
+
+<p class="text-center">
+    Consulta información de tus Pokémon favoritos
+</p>
+
+<div class="buscador">
+
+    <form method="get" action="@Url.Action("Details", "Pokemon")">
+
+        <input type="text"
+               name="name"
+               placeholder="Ejemplo: pikachu"
+               required />
+
+        <button type="submit" class="btn btn-danger">
+            Buscar Pokémon
+        </button>
+
+    </form>
+
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+<h2>Lista de Pokémon</h2>
+
+<table class="table table-striped tabla-pokemon">
+
+    <thead>
+        <tr>
+            <th>Número</th>
+            <th>Nombre</th>
+            <th>Imagen</th>
+            <th>Detalles</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var p in Model)
+        {
+            var id = p.url.TrimEnd('/').Split('/').Last();
+
+            var imagen =
+                "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/"
+                + id + ".png";
+
+            <tr>
+                <td>@id</td>
+
+                <td>@p.name.ToUpper()</td>
+
+                <td>
+                    <img src="@imagen"
+                         width="80"
+                         alt="@p.name" />
+                </td>
+
+                <td>
+                    @Html.ActionLink(
+                             "Ver detalles",
+                             "Details",
+                             new { name = p.name },
+                             new { @class = "btn btn-primary" })
+                </td>
+            </tr>
+
+            numero++;
+        }
+
+    </tbody>
+
+</table>
